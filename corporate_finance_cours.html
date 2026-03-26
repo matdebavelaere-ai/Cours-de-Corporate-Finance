@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Finance — Cours Complet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #0d1b2a;
+    --navy-mid:  #152638;
+    --navy-soft: #1e3a5a;
+    --gold:      #c9a84c;
+    --gold-lt:   #e8cc7a;
+    --gold-pale: #f5e9c0;
+    --cream:     #faf7f0;
+    --sand:      #ede8dd;
+    --text:      #1a1a2e;
+    --muted:     #4a5568;
+    --accent:    #2a6496;
+    --red:       #c0392b;
+    --green:     #1a7a4a;
+    --border:    #d4c9b0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* ── HERO ─────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 80px 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 80px solid rgba(201,168,76,0.08);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 50px solid rgba(201,168,76,0.05);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    max-width: 780px;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(250,247,240,0.65);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gold-lt);
+    letter-spacing: 1px;
+  }
+  .hero-meta-item span { color: rgba(250,247,240,0.45); margin-right: 6px; }
+
+  /* ── NAV ──────────────────────────────── */
+  .toc {
+    background: var(--navy-mid);
+    padding: 28px 60px;
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-inner {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .toc-inner a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(250,247,240,0.55);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .toc-inner a:hover { background: rgba(201,168,76,0.15); color: var(--gold-lt); }
+
+  /* ── LAYOUT ───────────────────────────── */
+  .content { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+
+  /* ── CHAPTER HEADER ───────────────────── */
+  .chapter {
+    margin-top: 80px;
+    padding-top: 60px;
+    border-top: 1px solid var(--border);
+  }
+  .chapter:first-child { border-top: none; }
+
+  .ch-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .chapter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .chapter-intro {
+    font-size: 18px;
+    color: var(--muted);
+    font-style: italic;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  /* ── SECTION ──────────────────────────── */
+  .section { margin-top: 50px; }
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sand);
+  }
+  .section h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy-soft);
+    margin: 28px 0 10px;
+  }
+
+  p { margin-bottom: 16px; }
+
+  /* ── FORMULA BOX ──────────────────────── */
+  .formula {
+    background: var(--navy);
+    color: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 22px 28px;
+    margin: 28px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .formula .f-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .formula .f-main {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gold-lt);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .formula .f-var {
+    font-size: 12px;
+    color: rgba(250,247,240,0.6);
+    display: block;
+    line-height: 1.7;
+  }
+
+  /* ── KEY CONCEPT ──────────────────────── */
+  .key-concept {
+    background: linear-gradient(135deg, #fff9ed 0%, #fdf4e0 100%);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 28px 0;
+  }
+  .key-concept .kc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .key-concept p { margin-bottom: 0; }
+
+  /* ── THEOREM ──────────────────────────── */
+  .theorem {
+    background: var(--navy-soft);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 26px 30px;
+    margin: 30px 0;
+    position: relative;
+  }
+  .theorem::before {
+    content: '⬛';
+    position: absolute;
+    top: -10px; left: 24px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 8px;
+    padding: 4px 8px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    content: 'THÉORÈME';
+  }
+  .theorem .th-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold-lt);
+    margin-bottom: 12px;
+    margin-top: 8px;
+  }
+  .theorem p { color: rgba(250,247,240,0.85); margin-bottom: 0; }
+
+  /* ── TABLE ────────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 28px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  thead tr {
+    background: var(--navy);
+    color: var(--gold-lt);
+  }
+  thead th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+  }
+  tbody tr { border-bottom: 1px solid var(--sand); }
+  tbody tr:nth-child(even) { background: rgba(237,232,221,0.4); }
+  tbody tr:hover { background: rgba(201,168,76,0.08); }
+  tbody td { padding: 11px 16px; vertical-align: top; }
+  td.pos { color: var(--green); font-weight: 600; }
+  td.neg { color: var(--red); font-weight: 600; }
+  td.formula-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--navy-soft);
+  }
+
+  /* ── CITE ─────────────────────────────── */
+  .cite {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--sand);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+
+  /* ── HIGHLIGHT ────────────────────────── */
+  .highlight {
+    background: linear-gradient(120deg, rgba(201,168,76,0.25) 0%, rgba(201,168,76,0.1) 100%);
+    padding: 2px 4px;
+    border-radius: 2px;
+  }
+
+  /* ── BILAN TABLE ──────────────────────── */
+  .bilan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 28px 0;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .bilan-col { background: var(--cream); }
+  .bilan-header {
+    background: var(--navy);
+    color: var(--gold-lt);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    text-align: center;
+  }
+  .bilan-section {
+    background: rgba(201,168,76,0.08);
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    padding: 8px 18px;
+    font-weight: 600;
+  }
+  .bilan-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 18px;
+    border-bottom: 1px solid rgba(212,201,176,0.4);
+    font-size: 14px;
+  }
+  .bilan-row:last-child { border-bottom: none; }
+  .bilan-row .label { color: var(--text); }
+  .bilan-row .val { font-family: 'JetBrains Mono', monospace; color: var(--navy-soft); font-size: 13px; }
+  .bilan-row.total {
+    background: rgba(13,27,42,0.06);
+    font-weight: 700;
+  }
+  .bilan-row.total .label { color: var(--navy); }
+  .bilan-row.total .val { color: var(--navy); }
+
+  /* ── RATIO CARD ───────────────────────── */
+  .ratio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .ratio-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    border-top: 3px solid var(--navy-soft);
+    transition: box-shadow 0.2s;
+  }
+  .ratio-card:hover { box-shadow: 0 4px 20px rgba(13,27,42,0.1); }
+  .ratio-card .rc-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .ratio-card .rc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .ratio-card .rc-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--navy-soft);
+    background: var(--sand);
+    padding: 6px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  .ratio-card .rc-note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .ratio-card .rc-bench {
+    margin-top: 8px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+  }
+
+  /* ── SOURCE BOX ───────────────────────── */
+  .sources {
+    margin-top: 70px;
+    padding: 36px 40px;
+    background: var(--navy);
+    border-radius: 8px;
+    color: var(--cream);
+  }
+  .sources h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-lt);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 12px;
+  }
+  .sources ol { padding-left: 20px; }
+  .sources li {
+    font-size: 14px;
+    color: rgba(250,247,240,0.75);
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .sources li strong { color: var(--gold-lt); font-family: 'Source Serif 4', serif; font-size: 14px; }
+
+  /* ── FOOTER ───────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 40px;
+    background: var(--navy-mid);
+    color: rgba(250,247,240,0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  /* ── RESPONSIVE ───────────────────────── */
+  @media (max-width: 700px) {
+    .hero { padding: 50px 24px 50px; }
+    .toc { padding: 16px 20px; }
+    .content { padding: 0 20px 80px; }
+    .bilan { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<header class="hero">
+  <div class="hero-label">Cours Magistral · Finance d'Entreprise</div>
+  <h1>Corporate<br><em>Finance</em></h1>
+  <p class="hero-sub">Fondements théoriques et pratiques de la finance d'entreprise : politique de financement, d'investissement, de dividendes, analyse bilancielle et indicateurs de performance.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span>Niveau</span>Master / Grande École</div>
+    <div class="hero-meta-item"><span>Réf.</span>Brealey, Myers & Allen · Damodaran · Ross, Westerfield & Jordan</div>
+    <div class="hero-meta-item"><span>Normes</span>IFRS · GAAP · Bâle III</div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ NAV ════════════════════════════ -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#ch1">I. Fondements</a>
+    <a href="#ch2">II. Financement</a>
+    <a href="#ch3">III. Investissement</a>
+    <a href="#ch4">IV. Dividendes</a>
+    <a href="#ch5">V. Indicateurs</a>
+    <a href="#ch6">VI. Bilan</a>
+    <a href="#ch7">VII. Analyse financière</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ CONTENT ════════════════════════ -->
+<div class="content">
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 1 : FONDEMENTS
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch1">
+  <span class="ch-num">Chapitre I</span>
+  <h2>Fondements de la Finance d'Entreprise</h2>
+  <p class="chapter-intro">La finance d'entreprise repose sur une question centrale : comment créer et préserver de la valeur pour les actionnaires tout en satisfaisant l'ensemble des parties prenantes ? Cette discipline mobilise des outils issus de la théorie économique, de la comptabilité et des mathématiques financières.</p>
+
+  <div class="section">
+    <h3>1.1 L'Objectif de la Firme</h3>
+    <p>Le paradigme dominant, issu de la théorie néoclassique, pose que l'entreprise a pour objectif la <span class="highlight">maximisation de la valeur actionnariale</span> (shareholder value maximization). Cette position, défendue par Milton Friedman dès 1970, est aujourd'hui nuancée par les approches stakeholder theory développées par Freeman (1984) et les critères ESG.</p>
+
+    <div class="key-concept">
+      <span class="kc-title">Concept Clé — Valeur Actionnariale</span>
+      <p>La valeur d'une entreprise est égale à la valeur actualisée de l'ensemble de ses flux de trésorerie disponibles futurs, actualisés au coût moyen pondéré du capital (WACC). Toute décision managériale doit être évaluée à l'aune de son impact sur cette valeur.</p>
+    </div>
+
+    <h4>L'Équation Fondamentale de la Valeur</h4>
+    <div class="formula">
+      <span class="f-label">Valeur de la Firme (DCF)</span>
+      <span class="f-main">V₀ = Σ [FCFt / (1 + WACC)ᵗ] + [TV / (1 + WACC)ⁿ]</span>
+      <span class="f-var">
+        FCFt = Free Cash Flow à la période t<br>
+        WACC = Coût Moyen Pondéré du Capital<br>
+        TV = Terminal Value = FCFn+1 / (WACC − g)<br>
+        g = taux de croissance perpétuel des cash-flows
+      </span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.2 Les Trois Grandes Décisions Financières</h3>
+    <p>Selon Brealey, Myers & Allen (<em>Principles of Corporate Finance</em>, 13ᵉ éd., McGraw-Hill, 2020), la finance d'entreprise s'articule autour de trois décisions interdépendantes :</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Décision</th>
+            <th>Question Centrale</th>
+            <th>Outil Principal</th>
+            <th>Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Investissement</strong></td>
+            <td>Dans quels actifs investir ?</td>
+            <td>VAN, TRI, Pay-back</td>
+            <td>Création de valeur (côté Actif)</td>
+          </tr>
+          <tr>
+            <td><strong>Financement</strong></td>
+            <td>Comment financer les actifs ?</td>
+            <td>Structure du capital, WACC</td>
+            <td>Coût du capital (côté Passif)</td>
+          </tr>
+          <tr>
+            <td><strong>Distribution</strong></td>
+            <td>Que reverser aux actionnaires ?</td>
+            <td>Dividendes, rachats d'actions</td>
+            <td>Signal et politique de rétention</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>1.3 La Valeur Temps de l'Argent</h3>
+    <p>Principe fondateur : un euro disponible aujourd'hui vaut plus qu'un euro disponible demain, en raison de sa capacité d'investissement et du risque d'inflation. Ce principe, formalisé par Irving Fisher (1930), gouverne toutes les valorisations financières.</p>
+
+    <div class="formula">
+      <span class="f-label">Valeur Actuelle & Valeur Future</span>
+      <span class="f-main">VA = CF / (1 + r)ⁿ        VF = CF × (1 + r)ⁿ</span>
+      <span class="f-var">
+        VA = Valeur Actuelle (Present Value)<br>
+        VF = Valeur Future (Future Value)<br>
+        r = taux d'actualisation (discount rate)<br>
+        n = nombre de périodes<br>
+        Rente perpétuelle : VA = CF / r<br>
+        Rente perpétuelle croissante : VA = CF / (r − g)   [Gordon, 1959]
+      </span>
+    </div>
+
+    <h4>Le Taux d'Actualisation : le CAPM</h4>
+    <p>Le coût des fonds propres est généralement estimé via le <strong>Capital Asset Pricing Model</strong> (Sharpe, 1964 ; Lintner, 1965 ; Mossin, 1966), fondé sur la théorie de portefeuille de Markowitz (1952) :</p>
+
+    <div class="formula">
+      <span class="f-label">CAPM — Capital Asset Pricing Model</span>
+      <span class="f-main">E(Ri) = Rf + βi × [E(Rm) − Rf]</span>
+      <span class="f-var">
+        E(Ri) = rentabilité exigée de l'actif i<br>
+        Rf    = taux sans risque (OAT 10 ans, T-Bond 10Y)<br>
+        βi    = béta de l'actif i (sensibilité au marché)<br>
+        E(Rm) − Rf = prime de risque du marché (Market Risk Premium)<br>
+        Prime de risque historique US (Damodaran, 2024) ≈ 5,5 % − 6,0 %<br>
+        Prime de risque Zone Euro (Damodaran, 2024) ≈ 4,8 % − 5,5 %
+      </span>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 2 : FINANCEMENT
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch2">
+  <span class="ch-num">Chapitre II</span>
+  <h2>Politique de Financement &amp; Structure du Capital</h2>
+  <p class="chapter-intro">La politique de financement détermine la combinaison optimale entre dettes et fonds propres. Cette question, au cœur du débat académique depuis les travaux de Modigliani et Miller (1958), demeure l'une des plus fondamentales de la finance d'entreprise.</p>
+
+  <div class="section">
+    <h3>2.1 Les Théorèmes de Modigliani-Miller</h3>
+
+    <div class="theorem">
+      <div class="th-name">Théorème MM I — Irrélevance de la Structure du Capital (1958)</div>
+      <p>En marchés parfaits (absence de fiscalité, coûts de faillite nuls, information symétrique), la valeur d'une firme est indépendante de sa structure financière. <em>V(endettée) = V(non endettée)</em>.</p>
+    </div>
+
+    <div class="theorem">
+      <div class="th-name">Théorème MM II — Coût des Fonds Propres &amp; Levier (1958)</div>
+      <p>Le coût des fonds propres augmente linéairement avec le levier financier pour maintenir constant le WACC :<br><em>kE = k₀ + (k₀ − kD) × D/E</em>, où k₀ est le coût du capital d'une firme non endettée.</p>
+    </div>
+
+    <div class="theorem">
+      <div class="th-name">MM avec Fiscalité — Avantage de la Dette (1963)</div>
+      <p>En intégrant l'impôt sur les sociétés (taux τ), la dette génère une économie fiscale : <em>V(endettée) = V(non endettée) + τ × D</em>. Les intérêts sont déductibles fiscalement.</p>
+    </div>
+
+    <p>Ces théorèmes délimitent les conditions dans lesquelles la structure financière crée de la valeur. En pratique, trois grandes théories expliquent les choix observés.</p>
+  </div>
+
+  <div class="section">
+    <h3>2.2 Les Théories Modernes de la Structure du Capital</h3>
+
+    <h4>A. Trade-Off Theory</h4>
+    <p>Formulée par Kraus &amp; Litzenberger (1973) et développée par Myers (1984), cette théorie établit un optimum entre économie fiscale de la dette et coûts de la détresse financière (financial distress) :</p>
+
+    <div class="formula">
+      <span class="f-label">Trade-Off Theory</span>
+      <span class="f-main">V* = V(unlevered) + PV(économie fiscale) − PV(coûts de faillite)</span>
+      <span class="f-var">
+        Le ratio d'endettement optimal minimise le WACC et maximise la valeur.<br>
+        Coûts directs de faillite : ~3–5 % actifs (Warner, 1977)<br>
+        Coûts indirects : 10–20 % valeur firme (Andrade &amp; Kaplan, 1998)
+      </span>
+    </div>
+
+    <h4>B. Pecking Order Theory</h4>
+    <p>Myers &amp; Majluf (1984) montrent qu'en présence d'asymétrie d'information, les firmes suivent une hiérarchie de financement : autofinancement en priorité, puis dette, puis fonds propres (émission d'actions en dernier recours car signal négatif sur les marchés).</p>
+
+    <div class="key-concept">
+      <span class="kc-title">Hiérarchie de Financement (Pecking Order)</span>
+      <p><strong>1er :</strong> Autofinancement (résultat net non distribué, amortissements)<br>
+      <strong>2ème :</strong> Dette bancaire ou obligataire<br>
+      <strong>3ème :</strong> Quasi-fonds propres (obligations convertibles, OCEANE)<br>
+      <strong>4ème :</strong> Augmentation de capital (signal potentiellement négatif)</p>
+    </div>
+
+    <h4>C. Market Timing Theory</h4>
+    <p>Baker &amp; Wurgler (2002) montrent empiriquement que les entreprises émettent des actions lorsqu'elles les jugent surévaluées par le marché, et rachètent quand elles les estiment sous-évaluées. La structure du capital serait ainsi une accumulation de décisions d'opportunité.</p>
+  </div>
+
+  <div class="section">
+    <h3>2.3 Le Coût Moyen Pondéré du Capital (WACC)</h3>
+    <p>Le WACC est le taux d'actualisation de référence pour l'évaluation des projets d'investissement. Il représente le coût global du financement d'une entreprise, pondéré par la structure du capital en valeur de marché :</p>
+
+    <div class="formula">
+      <span class="f-label">WACC — Weighted Average Cost of Capital</span>
+      <span class="f-main">WACC = kE × [E/(E+D)] + kD × (1−τ) × [D/(E+D)]</span>
+      <span class="f-var">
+        kE  = coût des fonds propres [CAPM ou modèle de Gordon]<br>
+        kD  = coût de la dette (taux d'intérêt moyen)<br>
+        E   = valeur de marché des fonds propres (capitalisation boursière)<br>
+        D   = valeur de marché de la dette financière nette<br>
+        τ   = taux marginal d'imposition (IS)<br>
+        Taux IS France 2024 : 25 % | US Federal : 21 % | OCDE moy. : 23,6 %
+      </span>
+    </div>
+
+    <p>Damodaran (NYU Stern, mise à jour janvier 2024) publie annuellement les estimations sectorielles du WACC. À titre indicatif, le WACC moyen global pour les entreprises du S&amp;P 500 se situait entre <strong>8,5 % et 10,5 %</strong> début 2024, en hausse significative par rapport à 2021 (5,5–7 %) suite au resserrement monétaire de la Fed.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Secteur</th><th>WACC médian (US, 2024)</th><th>kE moyen</th><th>kD moyen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Technologies / Logiciels</td><td class="pos">10,2 %</td><td>11,5 %</td><td>4,8 %</td></tr>
+          <tr><td>Pharmacie / Biotech</td><td class="pos">9,8 %</td><td>11,0 %</td><td>4,5 %</td></tr>
+          <tr><td>Énergie (Oil &amp; Gas)</td><td>9,1 %</td><td>10,3 %</td><td>5,2 %</td></tr>
+          <tr><td>Grande distribution</td><td>7,2 %</td><td>8,5 %</td><td>4,0 %</td></tr>
+          <tr><td>Utilities (Régulé)</td><td class="neg">5,8 %</td><td>7,2 %</td><td>4,0 %</td></tr>
+          <tr><td>Banques / Assurances</td><td>9,6 %</td><td>10,8 %</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--muted)">Source : Damodaran Online, NYU Stern School of Business, Janvier 2024. <em>http://pages.stern.nyu.edu/~adamodar/</em></p>
+  </div>
+
+  <div class="section">
+    <h3>2.4 L'Effet de Levier Financier</h3>
+    <p>L'endettement amplifie la rentabilité des fonds propres lorsque le taux de rendement économique est supérieur au coût de la dette :</p>
+
+    <div class="formula">
+      <span class="f-label">Effet de Levier — Décomposition de la Rentabilité des FP</span>
+      <span class="f-main">RFP = Re + (Re − i) × D/FP</span>
+      <span class="f-var">
+        RFP = Rentabilité des Fonds Propres (Return on Equity)<br>
+        Re  = Rentabilité Économique = EBIT(1−τ) / Actif Économique<br>
+        i   = Coût moyen de la dette après impôt<br>
+        D/FP = Levier financier (Gearing Ratio)<br>
+        Si Re > i : effet de levier POSITIF → RFP > Re<br>
+        Si Re < i : effet de levier NÉGATIF (risque ↑)
+      </span>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 3 : INVESTISSEMENT
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch3">
+  <span class="ch-num">Chapitre III</span>
+  <h2>Politique d'Investissement</h2>
+  <p class="chapter-intro">La décision d'investissement est au cœur de la création de valeur. Elle consiste à sélectionner les projets dont la rentabilité attendue excède le coût d'opportunité du capital. Ross, Westerfield &amp; Jordan (<em>Corporate Finance</em>, 13ᵉ éd.) structurent cette analyse autour de critères complémentaires.</p>
+
+  <div class="section">
+    <h3>3.1 La Valeur Actuelle Nette (VAN)</h3>
+    <p>La VAN est le critère théoriquement supérieur pour l'évaluation de projets d'investissement (Fisher, 1930 ; Hirshleifer, 1958). Elle mesure la création nette de valeur en actualisant tous les flux futurs au coût d'opportunité du capital :</p>
+
+    <div class="formula">
+      <span class="f-label">Valeur Actuelle Nette (Net Present Value)</span>
+      <span class="f-main">VAN = −I₀ + Σ [FCFt / (1 + WACC)ᵗ] + [VR / (1 + WACC)ⁿ]</span>
+      <span class="f-var">
+        I₀   = investissement initial (capex + BFR)<br>
+        FCFt = flux de trésorerie disponible à la période t<br>
+             = EBIT × (1−τ) + Amortissements − ΔBFR − Capex<br>
+        VR   = Valeur résiduelle (terminale) à l'horizon n<br>
+        Règle : Accepter si VAN > 0 ; Rejeter si VAN < 0
+      </span>
+    </div>
+
+    <div class="key-concept">
+      <span class="kc-title">Propriétés de la VAN</span>
+      <p>• <strong>Additivité :</strong> VAN(A+B) = VAN(A) + VAN(B) — permet d'agréger des projets<br>
+      • <strong>Cohérence :</strong> maximise la richesse actionnaire par construction<br>
+      • <strong>Unique :</strong> contrairement au TRI, la VAN est toujours unique (pas de signe multiple)<br>
+      • <strong>Limite :</strong> sensible au taux d'actualisation et aux hypothèses de flux</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.2 Le Taux de Rentabilité Interne (TRI)</h3>
+    <p>Le TRI est le taux d'actualisation qui annule la VAN. Il est comparé au WACC pour décider d'un investissement :</p>
+
+    <div class="formula">
+      <span class="f-label">Taux de Rentabilité Interne (Internal Rate of Return)</span>
+      <span class="f-main">0 = −I₀ + Σ [FCFt / (1 + TRI)ᵗ] + [VR / (1 + TRI)ⁿ]</span>
+      <span class="f-var">
+        Règle : Accepter si TRI > WACC (hurdle rate)<br>
+        Limite 1 : TRIs multiples possibles si les flux changent de signe > 1 fois<br>
+        Limite 2 : Hypothèse implicite de réinvestissement des flux au TRI lui-même<br>
+        Solution : TRIM (TRI Modifié) — réinvestissement au WACC
+      </span>
+    </div>
+
+    <h3>3.3 Autres Critères d'Évaluation</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Critère</th><th>Formule</th><th>Règle de décision</th><th>Avantages / Limites</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Délai de Récupération (Pay-back)</strong></td>
+            <td class="formula-cell">Σ FCFt = I₀ → t*</td>
+            <td>Accepter si t* &lt; seuil fixé</td>
+            <td>Simple ; ignore la valeur temps</td>
+          </tr>
+          <tr>
+            <td><strong>Pay-back Actualisé</strong></td>
+            <td class="formula-cell">Σ FCFt/(1+r)ᵗ = I₀</td>
+            <td>Accepter si t* actualisé &lt; seuil</td>
+            <td>Tient compte de r ; ignore flux post-t*</td>
+          </tr>
+          <tr>
+            <td><strong>Indice de Profitabilité</strong></td>
+            <td class="formula-cell">IP = VA(FCF) / I₀</td>
+            <td>Accepter si IP &gt; 1</td>
+            <td>Utile en rationnement du capital</td>
+          </tr>
+          <tr>
+            <td><strong>EVA (Valeur Économique Ajoutée)</strong></td>
+            <td class="formula-cell">NOPAT − WACC × Capital investi</td>
+            <td>Positif si création valeur</td>
+            <td>Indicateur périodique ; Stewart (1991)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>3.4 Options Réelles</h3>
+    <p>La VAN classique ignore la valeur des flexibilités managériales. La théorie des options réelles (Myers, 1977 ; Dixit &amp; Pindyck, 1994) valorise ces flexibilités comme des options financières :</p>
+    <div class="formula">
+      <span class="f-label">VAN Étendue (Strategic NPV)</span>
+      <span class="f-main">VAN étendue = VAN de base + Valeur des options réelles</span>
+      <span class="f-var">
+        Option d'abandon (put) — si marché se détériore<br>
+        Option d'expansion (call) — si marché se développe<br>
+        Option de report — attendre avant d'investir<br>
+        Option de commutation — changer de technologie<br>
+        Méthodes : Black-Scholes adapté, arbres binomiaux (Cox-Ross-Rubinstein, 1979)
+      </span>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 4 : DIVIDENDES
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch4">
+  <span class="ch-num">Chapitre IV</span>
+  <h2>Politique de Distribution des Dividendes</h2>
+  <p class="chapter-intro">La politique de dividende est la troisième grande décision financière de l'entreprise. Elle arbitre entre le versement de liquidités aux actionnaires et la rétention pour financer la croissance interne.</p>
+
+  <div class="section">
+    <h3>4.1 L'Irrélevance de Miller-Modigliani (1961)</h3>
+
+    <div class="theorem">
+      <div class="th-name">Théorème MM — Irrélevance de la Politique de Dividende (1961)</div>
+      <p>En marchés parfaits (sans fiscalité, ni coûts de transaction, ni asymétrie d'information), la politique de dividende est sans effet sur la valeur de l'entreprise. Les actionnaires peuvent créer leurs propres dividendes en vendant des actions (<em>home-made dividends</em>).</p>
+    </div>
+
+    <p>En pratique, cette irrélevance est remise en cause par plusieurs frictions de marché qui donnent de la substance aux choix de distribution.</p>
+  </div>
+
+  <div class="section">
+    <h3>4.2 Les Théories Explicatives de la Politique de Dividende</h3>
+
+    <h4>A. La Théorie des Signaux</h4>
+    <p>Bhattacharya (1979), Miller &amp; Rock (1985) montrent que les dividendes transmettent au marché une information sur la profitabilité future de la firme. Une hausse inattendue du dividende est généralement suivie d'une <strong>hausse du cours de +1 % à +3 %</strong> ; une baisse entraîne une réaction négative de <strong>−3 % à −7 %</strong> (Michaely, Thaler &amp; Womack, 1995).</p>
+
+    <h4>B. Le Modèle de Lintner (1956)</h4>
+    <p>John Lintner identifie empiriquement que les entreprises suivent un <em>partial adjustment model</em> : elles ciblent un dividende en proportion stable du résultat net, et ajustent progressivement vers cette cible :</p>
+
+    <div class="formula">
+      <span class="f-label">Modèle de Lintner (1956)</span>
+      <span class="f-main">ΔDt = α + c × (D*t − Dt-1) + εt</span>
+      <span class="f-var">
+        D*t = p × EPS t   (dividende cible = taux de distribution p × BPA)<br>
+        c   = vitesse d'ajustement (0 < c ≤ 1 ; estimé ≈ 0,30−0,50 empiriquement)<br>
+        α   = constante (tendance haussière des dividendes)<br>
+        Les firmes répugnent à baisser les dividendes (sticky dividends)
+      </span>
+    </div>
+
+    <h4>C. La Théorie du Free Cash-Flow (Jensen, 1986)</h4>
+    <p>Michael Jensen soutient que les dividendes réduisent les <em>free cash-flows</em> disponibles pour des investissements destructeurs de valeur. Le versement de dividendes ou les rachats d'actions disciplinent le management en limitant les liquidités discrétionnaires (<em>agency cost hypothesis</em>).</p>
+
+    <h4>D. L'Effet de Clientèle (Elton &amp; Gruber, 1970)</h4>
+    <p>Différentes firmes attirent différentes catégories d'investisseurs selon leur politique de dividende. Les investisseurs à faible imposition (fonds de pension, assureurs) préfèrent les dividendes élevés ; les particuliers imposés préfèrent les plus-values. La firme doit cibler sa clientèle.</p>
+  </div>
+
+  <div class="section">
+    <h3>4.3 Dividendes vs Rachats d'Actions (Buy-backs)</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Critère</th><th>Dividende</th><th>Rachat d'actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fiscalité (France, 2024)</td><td>PFU 30 % (flat tax)</td><td>PV : PFU 30 % (option barème)</td></tr>
+          <tr><td>Signal au marché</td><td>Fort, récurrent</td><td>Modéré, opportuniste</td></tr>
+          <tr><td>Flexibilité</td><td>Faible (sticky)</td><td>Élevée</td></tr>
+          <tr><td>Effet EPS</td><td>Neutre</td><td>Hausse (réduction du flottant)</td></tr>
+          <tr><td>Levier financier</td><td>Augmente légèrement</td><td>Augmente significativement</td></tr>
+          <tr><td>Couverture mondiale (S&amp;P 500, 2023)</td><td>~$564 Mds</td><td>~$795 Mds</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--muted)">Source : S&amp;P Global, S&amp;P 500 Buybacks &amp; Dividends — Q4 2023 Report.</p>
+
+    <h4>Le Modèle de Gordon (Gordon Growth Model)</h4>
+    <p>Dans le cas d'une politique de dividende stable et croissante, la valeur de l'action est donnée par le modèle de Gordon-Shapiro (1956) :</p>
+
+    <div class="formula">
+      <span class="f-label">Gordon Growth Model</span>
+      <span class="f-main">P₀ = D₁ / (kE − g)</span>
+      <span class="f-var">
+        P₀  = valeur fondamentale de l'action<br>
+        D₁  = dividende attendu en t+1 = D₀ × (1 + g)<br>
+        kE  = coût des fonds propres (CAPM)<br>
+        g   = taux de croissance perpetuel des dividendes<br>
+        g ≈ ROE × taux de rétention (= 1 − taux de distribution)<br>
+        Condition de validité : g < kE
+      </span>
+    </div>
+
+    <h4>Indicateurs Clés de Distribution</h4>
+
+    <div class="ratio-grid">
+      <div class="ratio-card">
+        <div class="rc-cat">Distribution</div>
+        <div class="rc-name">Taux de Distribution</div>
+        <div class="rc-formula">Payout = Dividendes / Résultat Net</div>
+        <div class="rc-note">Part du bénéfice redistribuée. CAC 40 moy. ≈ 45–55 % (2023).</div>
+        <div class="rc-bench">✓ Benchmark : 30–60 %</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Rendement</div>
+        <div class="rc-name">Dividend Yield</div>
+        <div class="rc-formula">DY = Dividende par action / Cours</div>
+        <div class="rc-note">Rendement dividende. S&amp;P 500 moy. ≈ 1,5 % ; CAC 40 moy. ≈ 3,2 % (2024).</div>
+        <div class="rc-bench">✓ Benchmark : 1,5–4 %</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Valorisation</div>
+        <div class="rc-name">Price-to-Earnings (PER)</div>
+        <div class="rc-formula">PER = Cours / BPA</div>
+        <div class="rc-note">Multiple de valorisation. S&amp;P 500 PER 12m forward ≈ 20,5x (mars 2024).</div>
+        <div class="rc-bench">✓ Long terme US : ~16x</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 5 : INDICATEURS
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch5">
+  <span class="ch-num">Chapitre V</span>
+  <h2>Indicateurs de Performance Financière</h2>
+  <p class="chapter-intro">L'analyse par les ratios financiers constitue l'outil fondamental du diagnostic financier. Ces indicateurs, normalisés par les référentiels IFRS et US GAAP, permettent une comparaison sectorielle et temporelle.</p>
+
+  <div class="section">
+    <h3>5.1 Indicateurs de Rentabilité</h3>
+    <div class="ratio-grid">
+      <div class="ratio-card">
+        <div class="rc-cat">Profitabilité</div>
+        <div class="rc-name">ROE — Return on Equity</div>
+        <div class="rc-formula">Résultat Net / Fonds Propres</div>
+        <div class="rc-note">Mesure la rentabilité des capitaux apportés par les actionnaires. Référence Warren Buffett : ROE > 15 % durablement.</div>
+        <div class="rc-bench">✓ S&amp;P 500 moy. ≈ 18 % (2023)</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Profitabilité</div>
+        <div class="rc-name">ROA — Return on Assets</div>
+        <div class="rc-formula">Résultat Net / Total Actif</div>
+        <div class="rc-note">Rentabilité de l'ensemble des actifs. Élimine l'effet de levier.</div>
+        <div class="rc-bench">✓ Benchmark ≥ 5 %</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Profitabilité</div>
+        <div class="rc-name">ROCE — Return on Capital Employed</div>
+        <div class="rc-formula">EBIT(1−τ) / Capital Employé</div>
+        <div class="rc-note">Capital Employé = FP + Dettes financières nettes. Compare ROCE vs WACC.</div>
+        <div class="rc-bench">✓ ROCE > WACC</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Marges</div>
+        <div class="rc-name">Marge EBITDA</div>
+        <div class="rc-formula">EBITDA / Chiffre d'affaires</div>
+        <div class="rc-note">Indicateur de profitabilité opérationnelle avant D&amp;A. Proxy du cash opérationnel.</div>
+        <div class="rc-bench">✓ Moy. CAC 40 ≈ 22 %</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Marges</div>
+        <div class="rc-name">Marge Nette</div>
+        <div class="rc-formula">Résultat Net / CA</div>
+        <div class="rc-note">Part du CA transformée en bénéfice net. Très variable selon secteur.</div>
+        <div class="rc-bench">✓ Benchmark ≥ 5 %</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Décomposition</div>
+        <div class="rc-name">Dupont Analysis</div>
+        <div class="rc-formula">ROE = Marge × Rotation × Levier</div>
+        <div class="rc-note">ROE = (RN/CA) × (CA/Actif) × (Actif/FP). Décomposition de la rentabilité (Dupont, 1920).</div>
+        <div class="rc-bench">Diagnostic structurel</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.2 Indicateurs de Liquidité et Solvabilité</h3>
+    <div class="ratio-grid">
+      <div class="ratio-card">
+        <div class="rc-cat">Liquidité</div>
+        <div class="rc-name">Ratio de Liquidité Générale</div>
+        <div class="rc-formula">Actif Courant / Passif Courant</div>
+        <div class="rc-note">Current Ratio. Capacité à honorer les engagements CT avec les actifs CT.</div>
+        <div class="rc-bench">✓ Norme ≥ 1,5</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Liquidité</div>
+        <div class="rc-name">Quick Ratio (Acid-Test)</div>
+        <div class="rc-formula">(Actif Courant − Stocks) / Passif Courant</div>
+        <div class="rc-note">Liquidité réduite. Exclut les stocks (moins liquides).</div>
+        <div class="rc-bench">✓ Norme ≥ 1,0</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Liquidité</div>
+        <div class="rc-name">Cash Ratio</div>
+        <div class="rc-formula">Trésorerie / Passif Courant</div>
+        <div class="rc-note">Liquidité immédiate. Le plus conservateur des ratios de liquidité.</div>
+        <div class="rc-bench">✓ Norme ≥ 0,2</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Solvabilité</div>
+        <div class="rc-name">Ratio d'Endettement</div>
+        <div class="rc-formula">Dettes financières nettes / EBITDA</div>
+        <div class="rc-note">Levier financier. Mesure la capacité de remboursement de la dette.</div>
+        <div class="rc-bench">✓ Norme ≤ 3,5× (covenant habituel)</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Solvabilité</div>
+        <div class="rc-name">Interest Coverage (ICR)</div>
+        <div class="rc-formula">EBIT / Charges financières</div>
+        <div class="rc-note">Capacité à couvrir les intérêts. En-dessous de 1,5× : signal de détresse.</div>
+        <div class="rc-bench">✓ Norme ≥ 3×</div>
+      </div>
+      <div class="ratio-card">
+        <div class="rc-cat">Solvabilité</div>
+        <div class="rc-name">Gearing Ratio</div>
+        <div class="rc-formula">Dettes nettes / Fonds Propres</div>
+        <div class="rc-note">Structure de financement. Au-delà de 100 %, la firme est très endettée.</div>
+        <div class="rc-bench">✓ Norme ≤ 50–80 %</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.3 Indicateurs d'Activité et Gestion du BFR</h3>
+
+    <div class="formula">
+      <span class="f-label">Besoin en Fonds de Roulement</span>
+      <span class="f-main">BFR = Stocks + Créances clients − Dettes fournisseurs</span>
+      <span class="f-var">
+        DIO (Days Inventory Outstanding)  = Stocks × 365 / COGS<br>
+        DSO (Days Sales Outstanding)      = Créances × 365 / CA<br>
+        DPO (Days Payable Outstanding)    = Dettes fourn. × 365 / Achats<br>
+        Cash Conversion Cycle (CCC)       = DIO + DSO − DPO<br>
+        Objectif : minimiser le CCC → libère du cash opérationnel
+      </span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ratio d'Activité</th><th>Formule</th><th>Interprétation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rotation de l'actif</td><td class="formula-cell">CA / Total Actif</td><td>Intensité capitalistique</td></tr>
+          <tr><td>Rotation des stocks (DIO)</td><td class="formula-cell">COGS × 365 / Stocks</td><td>Moy. Amazon ≈ 42 jours</td></tr>
+          <tr><td>Délai clients (DSO)</td><td class="formula-cell">Créances × 365 / CA TTC</td><td>Norme sectorielle France : 45–60 j</td></tr>
+          <tr><td>Délai fournisseurs (DPO)</td><td class="formula-cell">Dettes fourn. × 365 / Achats TTC</td><td>Plus long = meilleure position de négociation</td></tr>
+          <tr><td>Free Cash-Flow Yield</td><td class="formula-cell">FCF / Market Cap</td><td>Rendement réel pour l'actionnaire</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>5.4 Indicateurs de Création de Valeur</h3>
+
+    <div class="formula">
+      <span class="f-label">Economic Value Added (EVA) — Stern Stewart &amp; Co., 1991</span>
+      <span class="f-main">EVA = NOPAT − WACC × Capital Investi</span>
+      <span class="f-var">
+        NOPAT = Net Operating Profit After Tax = EBIT × (1 − τ)<br>
+        Capital Investi = FP + Dettes financières nettes (= Actif économique)<br>
+        EVA > 0 : création de valeur (ROCE > WACC)<br>
+        EVA < 0 : destruction de valeur (ROCE < WACC)<br>
+        MVA (Market Value Added) = Σ VA(EVAt) = Capitalisation boursière − Capital Investi
+      </span>
+    </div>
+
+    <div class="formula">
+      <span class="f-label">TSR — Total Shareholder Return</span>
+      <span class="f-main">TSR = (P₁ − P₀ + D₁) / P₀</span>
+      <span class="f-var">
+        TSR annualisé S&amp;P 500 (1928–2023) ≈ 9,8 % / an (Damodaran, 2024)<br>
+        TSR annualisé CAC 40 (1988–2023) ≈ 8,1 % / an
+      </span>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 6 : BILAN
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch6">
+  <span class="ch-num">Chapitre VI</span>
+  <h2>Le Bilan Financier &amp; Comptable</h2>
+  <p class="chapter-intro">Le bilan (Balance Sheet) est le document comptable fondamental qui présente la situation patrimoniale de l'entreprise à une date donnée. Il est gouverné par les normes IFRS (IAS 1 — Présentation des États Financiers) pour les sociétés cotées en Europe, et GAAP (ASC 810) aux États-Unis.</p>
+
+  <div class="section">
+    <h3>6.1 Structure du Bilan Comptable (Normes IFRS)</h3>
+
+    <div class="bilan">
+      <div class="bilan-col">
+        <div class="bilan-header">ACTIF — Emplois</div>
+        <div class="bilan-section">Actifs Non Courants (Long Terme)</div>
+        <div class="bilan-row"><span class="label">Immobilisations incorporelles</span><span class="val">Brevets, goodwill, logiciels</span></div>
+        <div class="bilan-row"><span class="label">Immobilisations corporelles</span><span class="val">Terrains, bâtiments, équipements</span></div>
+        <div class="bilan-row"><span class="label">Droits d'utilisation (IFRS 16)</span><span class="val">Contrats de location</span></div>
+        <div class="bilan-row"><span class="label">Participations &amp; titres</span><span class="val">Filiales, JV, associés</span></div>
+        <div class="bilan-row"><span class="label">Actifs d'impôt différé</span><span class="val">Déf. temporaires déductibles</span></div>
+        <div class="bilan-section">Actifs Courants (Court Terme)</div>
+        <div class="bilan-row"><span class="label">Stocks &amp; en-cours</span><span class="val">Matières, produits finis</span></div>
+        <div class="bilan-row"><span class="label">Créances clients</span><span class="val">AR (Accounts Receivable)</span></div>
+        <div class="bilan-row"><span class="label">Autres créances &amp; charges constatées</span><span class="val"></span></div>
+        <div class="bilan-row"><span class="label">Trésorerie &amp; équivalents</span><span class="val">Cash, SICAV monétaires</span></div>
+        <div class="bilan-row total"><span class="label">TOTAL ACTIF</span><span class="val">= Total Passif</span></div>
+      </div>
+      <div class="bilan-col">
+        <div class="bilan-header">PASSIF — Ressources</div>
+        <div class="bilan-section">Capitaux Propres (Equity)</div>
+        <div class="bilan-row"><span class="label">Capital social</span><span class="val">Nominal × nb actions</span></div>
+        <div class="bilan-row"><span class="label">Primes d'émission</span><span class="val">Excédent sur le nominal</span></div>
+        <div class="bilan-row"><span class="label">Réserves &amp; report à nouveau</span><span class="val">Bénéfices cumulés retenus</span></div>
+        <div class="bilan-row"><span class="label">Résultat de l'exercice</span><span class="val">Net Income</span></div>
+        <div class="bilan-row"><span class="label">Autres composantes OCI</span><span class="val">Réévaluations, couvertures</span></div>
+        <div class="bilan-section">Passifs Non Courants (LT)</div>
+        <div class="bilan-row"><span class="label">Dettes financières LT</span><span class="val">Emprunts, obligations</span></div>
+        <div class="bilan-row"><span class="label">Obligations locatives LT (IFRS 16)</span><span class="val"></span></div>
+        <div class="bilan-row"><span class="label">Provisions LT</span><span class="val">Retraites, litiges</span></div>
+        <div class="bilan-row"><span class="label">Passifs d'impôt différé</span><span class="val"></span></div>
+        <div class="bilan-section">Passifs Courants (CT)</div>
+        <div class="bilan-row"><span class="label">Dettes fournisseurs</span><span class="val">AP (Accounts Payable)</span></div>
+        <div class="bilan-row"><span class="label">Dettes financières CT</span><span class="val">Lignes de crédit, TCN</span></div>
+        <div class="bilan-row"><span class="label">Autres dettes &amp; produits constatés</span><span class="val"></span></div>
+        <div class="bilan-row total"><span class="label">TOTAL PASSIF</span><span class="val">= Total Actif</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>6.2 Du Bilan Comptable au Bilan Financier</h3>
+    <p>L'analyse financière retranche les actifs fictifs (charges à répartir), intègre les plus-values latentes et reclasse certains éléments selon leur maturité réelle pour obtenir un bilan condensé en quatre masses :</p>
+
+    <div class="formula">
+      <span class="f-label">Équilibre Financier Fondamental</span>
+      <span class="f-main">FRNG = Capitaux Permanents − Actif Immobilisé Net</span>
+      <span class="f-main">TN   = FRNG − BFR</span>
+      <span class="f-var">
+        FRNG = Fonds de Roulement Net Global (ressources LT finançant le CT)<br>
+        BFR  = Besoin en Fonds de Roulement (stocks + créances − dettes d'exploitation)<br>
+        TN   = Trésorerie Nette (= Trésorerie actif − Trésorerie passif)<br><br>
+        Règle d'or : FRNG > 0 → actif LT financé par ressources LT ✓<br>
+        Règle d'argent : TN ≥ 0 → solvabilité assurée à CT ✓
+      </span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>6.3 Le Tableau des Flux de Trésorerie (Cash Flow Statement)</h3>
+    <p>Selon IAS 7, le tableau de flux de trésorerie décompose la variation de trésorerie en trois activités :</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Activité</th><th>Contenu</th><th>Signal positif</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Opérationnelle (CFO)</strong></td>
+            <td>Résultat net + amortissements ± ΔBFR</td>
+            <td class="pos">CFO &gt; 0 et croissant</td>
+          </tr>
+          <tr>
+            <td><strong>Investissement (CFI)</strong></td>
+            <td>Capex, acquisitions, cessions d'actifs</td>
+            <td>CFI négatif si investissement ↑</td>
+          </tr>
+          <tr>
+            <td><strong>Financement (CFF)</strong></td>
+            <td>Émissions/remboursements dettes, FP, dividendes</td>
+            <td>Positif si levée fonds, négatif si remboursement</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Free Cash-Flow (FCF)</strong> = CFO − Capex</td>
+            <td class="pos">FCF &gt; 0 = auto-financement possible</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CHAPITRE 7 : ANALYSE FINANCIÈRE
+══════════════════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch7">
+  <span class="ch-num">Chapitre VII</span>
+  <h2>Analyse Financière Complète</h2>
+  <p class="chapter-intro">L'analyse financière synthétise l'ensemble des outils précédents pour porter un jugement global sur la situation d'une entreprise : rentabilité, solvabilité, liquidité, croissance et risque. Elle mobilise l'analyse statique (bilan) et dynamique (flux, tendances).</p>
+
+  <div class="section">
+    <h3>7.1 La Méthode des Soldes Intermédiaires de Gestion (SIG)</h3>
+    <p>En France, le Plan Comptable Général (PCG) organise le compte de résultat en une cascade de soldes intermédiaires, permettant d'identifier l'origine de la performance à chaque niveau :</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Solde Intermédiaire</th><th>Calcul</th><th>Interprétation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Marge Commerciale</strong></td><td class="formula-cell">Ventes marchandises − Coût d'achat</td><td>Négoce uniquement</td></tr>
+          <tr><td><strong>Production de l'exercice</strong></td><td class="formula-cell">Ventes + Δstocks + Production immobilisée</td><td>Activité industrielle</td></tr>
+          <tr><td><strong>Valeur Ajoutée (VA)</strong></td><td class="formula-cell">Marge + Production − Consommations externes</td><td>Richesse créée</td></tr>
+          <tr><td><strong>EBE (EBITDA français)</strong></td><td class="formula-cell">VA + Subventions − Charges personnel − Impôts</td><td>Cash opérationnel brut</td></tr>
+          <tr><td><strong>Résultat d'Exploitation (EBIT)</strong></td><td class="formula-cell">EBE + Prod. financière − Dotations D&A</td><td>Profit opérationnel</td></tr>
+          <tr><td><strong>Résultat Courant av. IS</strong></td><td class="formula-cell">EBIT ± Résultat financier</td><td>Avant exceptionnel</td></tr>
+          <tr><td><strong>Résultat Net</strong></td><td class="formula-cell">Résultat courant ± Exceptionnel − IS − Participation</td><td>Bottom line</td></tr>
+          <tr><td><strong>CAF (Capacité d'Autofinancement)</strong></td><td class="formula-cell">RN + Dotations − Reprises − PV cessions</td><td>Flux potentiel de trésorerie</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>7.2 Méthodes d'Évaluation d'Entreprise</h3>
+
+    <h4>A. DCF — Discounted Cash Flow</h4>
+    <p>Méthode des flux actualisés. Considérée comme la méthode fondamentale par Damodaran (<em>Investment Valuation</em>, 3ᵉ éd., Wiley, 2012). La valeur d'entreprise (EV) est la somme des FCF actualisés au WACC :</p>
+    <div class="formula">
+      <span class="f-label">Valeur d'Entreprise DCF</span>
+      <span class="f-main">EV = Σ [FCFt / (1+WACC)ᵗ] + [FCFn × (1+g) / (WACC−g)] / (1+WACC)ⁿ</span>
+      <span class="f-var">
+        Equity Value = EV − Dette nette + Actifs hors exploitation<br>
+        Valeur par action = Equity Value / Nombre d'actions dilué
+      </span>
+    </div>
+
+    <h4>B. Méthode des Multiples (Comparables)</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Multiple</th><th>Formule</th><th>Usage / Secteur</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>EV/EBITDA</td><td class="formula-cell">Enterprise Value / EBITDA</td><td>Universel. M&amp;A. LBO. Médiane S&amp;P 500 ≈ 12–14×</td></tr>
+          <tr><td>EV/EBIT</td><td class="formula-cell">Enterprise Value / EBIT</td><td>Tient compte des amort. Secteurs capitalistiques.</td></tr>
+          <tr><td>EV/Revenue</td><td class="formula-cell">Enterprise Value / CA</td><td>Startups non profitables. SaaS ≈ 5–12×</td></tr>
+          <tr><td>P/E (PER)</td><td class="formula-cell">Market Cap / Résultat Net</td><td>Cotation equity. S&amp;P 500 LTM ≈ 22× (Q1 2024)</td></tr>
+          <tr><td>P/B (Price-to-Book)</td><td class="formula-cell">Market Cap / Fonds Propres</td><td>Banques, assurances. Médiane ≈ 1,5×</td></tr>
+          <tr><td>EV/FCF</td><td class="formula-cell">Enterprise Value / FCF</td><td>Moins manipulable que EPS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>C. La Méthode des Transactions Comparables (Precedent Transactions)</h4>
+    <p>Utilisée en M&amp;A, elle applique les multiples observés lors de transactions récentes sur des cibles similaires. Elle intègre généralement une prime de contrôle (20–35 % en moyenne, selon Mergermarket, 2023) par rapport aux multiples boursiers.</p>
+
+    <h4>D. La Méthode Patrimoniale (ANR)</h4>
+    <div class="formula">
+      <span class="f-label">Actif Net Réévalué (ANR)</span>
+      <span class="f-main">ANR = Actif total à la valeur de marché − Total dettes à la valeur de marché</span>
+      <span class="f-var">
+        Utilisée pour : holdings, foncières, sociétés de gestion d'actifs<br>
+        Décote ANR fréquente pour les holdings : −15 % à −35 % (conglomerate discount)
+      </span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>7.3 Score de Défaillance et Risque de Crédit</h3>
+    <h4>Z-Score d'Altman (1968)</h4>
+    <p>Le modèle d'Altman (Journal of Finance, 1968) combine cinq ratios financiers pour prédire la probabilité de défaillance d'une entreprise :</p>
+    <div class="formula">
+      <span class="f-label">Altman Z-Score (version cotées — 1968)</span>
+      <span class="f-main">Z = 1,2×X₁ + 1,4×X₂ + 3,3×X₃ + 0,6×X₄ + 1,0×X₅</span>
+      <span class="f-var">
+        X₁ = Fonds de roulement / Total Actif<br>
+        X₂ = Résultats non distribués / Total Actif<br>
+        X₃ = EBIT / Total Actif<br>
+        X₄ = Capitalisation boursière / Dettes totales<br>
+        X₅ = CA / Total Actif<br><br>
+        Z &gt; 2,99 : Zone sûre — faible risque de faillite<br>
+        1,81 &lt; Z &lt; 2,99 : Zone grise<br>
+        Z &lt; 1,81 : Zone dangereuse — risque élevé de défaillance
+      </span>
+    </div>
+
+    <h4>Notation de Crédit (Agences de Rating)</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>S&amp;P / Fitch</th><th>Moody's</th><th>Catégorie</th><th>Spread typique (bp, 2024)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AAA / AA</td><td>Aaa / Aa</td><td>Investment Grade Premium</td><td class="pos">+30 à +90</td></tr>
+          <tr><td>A / BBB</td><td>A / Baa</td><td>Investment Grade Standard</td><td>+90 à +200</td></tr>
+          <tr><td>BB / B</td><td>Ba / B</td><td>High Yield (Speculative)</td><td>+200 à +500</td></tr>
+          <tr><td>CCC / CC</td><td>Caa / Ca</td><td>Distressed</td><td class="neg">+500 à +1 500</td></tr>
+          <tr><td>D</td><td>C</td><td>Default</td><td class="neg">&gt; 1 500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--muted)">Source : S&amp;P Global Ratings, Moody's Rating Methodology. Spreads : ICE BofA Corporate Bond Index, Février 2024.</p>
+  </div>
+
+  <div class="section">
+    <h3>7.4 Synthèse : Grille de Diagnostic Financier</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Indicateur Principal</th><th>Signal Positif</th><th>Signal d'Alerte</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rentabilité</td><td>ROE / ROCE</td><td class="pos">ROCE &gt; WACC, ROE &gt; 15 %</td><td class="neg">ROE &lt; kE → destruction de valeur</td></tr>
+          <tr><td>Profitabilité</td><td>Marge EBITDA</td><td class="pos">Marge stable / croissante</td><td class="neg">Érosion des marges &gt; 2 pts/an</td></tr>
+          <tr><td>Liquidité</td><td>Current Ratio / TN</td><td class="pos">CR &gt; 1,5, TN &gt; 0</td><td class="neg">TN &lt; 0, lignes court terme saturées</td></tr>
+          <tr><td>Solvabilité</td><td>Dettes nettes / EBITDA</td><td class="pos">&lt; 2,5× et couverture &gt; 3×</td><td class="neg">&gt; 4× ou covenant breach</td></tr>
+          <tr><td>Croissance</td><td>Croissance CA organique</td><td class="pos">Supérieure au secteur</td><td class="neg">Déclin 2+ exercices consécutifs</td></tr>
+          <tr><td>Génération de cash</td><td>FCF Yield</td><td class="pos">FCF Yield &gt; 5 %</td><td class="neg">FCF négatif hors croissance</td></tr>
+          <tr><td>Création de valeur</td><td>EVA / TSR</td><td class="pos">EVA &gt; 0, TSR &gt; WACC</td><td class="neg">MVA négatif, TSR &lt; 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     SOURCES
+══════════════════════════════════════════════════════════════════ -->
+<div class="sources" id="sources">
+  <h3>Références &amp; Bibliographie</h3>
+  <ol>
+    <li><strong>Brealey R.A., Myers S.C., Allen F.</strong> — <em>Principles of Corporate Finance</em>, 13ᵉ éd., McGraw-Hill Education, 2020. [Référence mondiale universelle]</li>
+    <li><strong>Damodaran A.</strong> — <em>Investment Valuation: Tools and Techniques for Determining the Value of Any Asset</em>, 3ᵉ éd., Wiley Finance, 2012. + <em>Damodaran Online</em> (données 2024) : http://pages.stern.nyu.edu/~adamodar/</li>
+    <li><strong>Ross S.A., Westerfield R.W., Jordan B.D.</strong> — <em>Corporate Finance</em>, 13ᵉ éd., McGraw-Hill, 2021.</li>
+    <li><strong>Modigliani F. &amp; Miller M.H.</strong> — "The Cost of Capital, Corporation Finance and the Theory of Investment", <em>American Economic Review</em>, 48(3), 1958. + "Dividend Policy, Growth and the Valuation of Shares", <em>Journal of Business</em>, 34(4), 1961.</li>
+    <li><strong>Myers S.C.</strong> — "The Capital Structure Puzzle", <em>Journal of Finance</em>, 39(3), 1984.</li>
+    <li><strong>Myers S.C. &amp; Majluf N.S.</strong> — "Corporate Financing and Investment Decisions when Firms have Information that Investors do not have", <em>Journal of Financial Economics</em>, 13(2), 1984.</li>
+    <li><strong>Jensen M.C.</strong> — "Agency Costs of Free Cash Flow, Corporate Finance and Takeovers", <em>American Economic Review</em>, 76(2), 1986.</li>
+    <li><strong>Sharpe W.F.</strong> — "Capital Asset Prices: A Theory of Market Equilibrium", <em>Journal of Finance</em>, 19(3), 1964.</li>
+    <li><strong>Lintner J.</strong> — "Distribution of Incomes of Corporations among Dividends, Retained Earnings, and Taxes", <em>American Economic Review</em>, 46(2), 1956.</li>
+    <li><strong>Altman E.I.</strong> — "Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy", <em>Journal of Finance</em>, 23(4), 1968.</li>
+    <li><strong>Gordon M.J.</strong> — <em>The Investment, Financing and Valuation of the Corporation</em>, Irwin, 1962.</li>
+    <li><strong>Baker M. &amp; Wurgler J.</strong> — "Market Timing and Capital Structure", <em>Journal of Finance</em>, 57(1), 2002.</li>
+    <li><strong>IASB</strong> — Normes IFRS (IAS 1, IAS 7, IFRS 16), International Accounting Standards Board, 2024.</li>
+    <li><strong>S&amp;P Global</strong> — <em>S&amp;P 500 Buybacks &amp; Dividends Q4 2023</em>, S&amp;P Dow Jones Indices, 2024.</li>
+    <li><strong>Stern J.M. &amp; Stewart B.</strong> — <em>The Quest for Value: The EVA Management Guide</em>, HarperCollins, 1991.</li>
+  </ol>
+</div>
+
+</div><!-- /content -->
+
+<footer>
+  Corporate Finance — Cours Magistral · Basé sur les standards IFRS, US GAAP &amp; références académiques internationales · © 2024
+</footer>
+
+</body>
+</html>
